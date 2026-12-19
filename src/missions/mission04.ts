@@ -179,7 +179,7 @@ export const MISSION_04: MissionDefinition = {
   id: 'mission-04',
   shortLabel: 'Mission 04',
   route: '/play/mission-04',
-  worldLabel: 'World 03 — Branching Paths',
+  worldLabel: 'World 02 — Branching Paths',
   title: 'Merge the Paths',
   difficulty: 'Beginner',
   xpReward: 100,

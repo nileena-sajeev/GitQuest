@@ -156,10 +156,32 @@ export function awardMissionCompletion(
 
 export function isMissionUnlocked(
   mission: MissionDefinition,
-  completedMissionIds: readonly string[]
+  completedMissionIds: readonly string[],
+  missionsList?: readonly MissionDefinition[]
 ): boolean {
   if (!mission.requiredMissionId) return true;
-  return completedMissionIds.includes(mission.requiredMissionId);
+  if (!completedMissionIds.includes(mission.requiredMissionId)) return false;
+
+  if (missionsList) {
+    const parent = missionsList.find((m) => m.id === mission.requiredMissionId);
+    if (parent) {
+      return isMissionUnlocked(parent, completedMissionIds, missionsList);
+    }
+  }
+  return true;
+}
+
+export function getNextUnlockedMission(
+  missionsList: readonly MissionDefinition[],
+  completedMissionIds: readonly string[]
+): MissionDefinition | null {
+  return (
+    missionsList.find(
+      (mission) =>
+        isMissionUnlocked(mission, completedMissionIds, missionsList) &&
+        !completedMissionIds.includes(mission.id)
+    ) ?? null
+  );
 }
 
 export function isGitQuestCompleted(
@@ -252,11 +274,19 @@ export function buildDashboardSummary(
       snapshotsByMissionId !== undefined
         ? snapshotsByMissionId[mission.id]
         : loadStoredMissionSnapshot(mission.id);
-    const playStatus = getMissionPlayStatus(
+    const unlocked = isMissionUnlocked(
       mission,
       progress.completedMissionIds,
-      snapshot
+      missionsList
     );
+    const playStatus = unlocked
+      ? getMissionPlayStatus(mission, progress.completedMissionIds, snapshot)
+      : {
+          status: 'Locked' as const,
+          completedObjectives: 0,
+          totalObjectives: mission.evaluate(mission.createInitialRepository(), {})
+            .totalCount,
+        };
     return {
       mission,
       ...playStatus,

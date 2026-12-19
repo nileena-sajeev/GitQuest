@@ -195,7 +195,7 @@ export const MISSION_05: MissionDefinition = {
   id: 'mission-05',
   shortLabel: 'Mission 05',
   route: '/play/mission-05',
-  worldLabel: 'World 05 — Conflict Zone',
+  worldLabel: 'World 03 — Conflict Zone',
   title: 'Conflict Zone',
   difficulty: 'Intermediate',
   xpReward: 150,

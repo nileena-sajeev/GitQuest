@@ -127,10 +127,11 @@ export const MISSION_02: MissionDefinition = {
   id: 'mission-02',
   shortLabel: 'Mission 02',
   route: '/play/mission-02',
-  worldLabel: 'World 01 — Commit Chronicles',
+  worldLabel: 'World 01 — The Beginning',
   title: 'Save Your Progress',
   difficulty: 'Beginner',
   xpReward: 100,
+  requiredMissionId: 'mission-01',
   nextMissionId: 'mission-03',
   story:
     'Your team updated the project documentation in README.md before deployment. Inspect the workspace, stage only the modified file, and record a clear commit message.',

@@ -175,7 +175,7 @@ export const MISSION_07: MissionDefinition = {
   id: 'mission-07',
   shortLabel: 'Mission 07',
   route: '/play/mission-07',
-  worldLabel: 'World 06 — GitHub Headquarters',
+  worldLabel: 'World 05 — GitHub Headquarters',
   title: 'GitHub Headquarters',
   difficulty: 'Intermediate',
   xpReward: 200,

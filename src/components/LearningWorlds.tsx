@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { ArrowRight, Map } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { buildDashboardSummary, loadPlayerProgress } from '../missions/progress';
@@ -6,10 +5,7 @@ import { PLAYABLE_MISSIONS } from '../missions/registry';
 import { MissionProgressionCard } from './missions/MissionProgressionCard';
 
 export function LearningWorlds() {
-  const summary = useMemo(() => {
-    const progress = loadPlayerProgress();
-    return buildDashboardSummary(PLAYABLE_MISSIONS, progress);
-  }, []);
+  const summary = buildDashboardSummary(PLAYABLE_MISSIONS, loadPlayerProgress());
 
   return (
     <section

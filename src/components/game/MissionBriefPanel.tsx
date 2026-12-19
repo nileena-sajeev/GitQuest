@@ -11,7 +11,7 @@ import {
 import { Link } from 'react-router-dom';
 import type { MissionDefinition, MissionEvaluation } from '../../missions/mission01';
 import { isMissionUnlocked } from '../../missions/progress';
-import { getNextMission, getPreviousMission } from '../../missions/registry';
+import { getNextMission, getPreviousMission, PLAYABLE_MISSIONS } from '../../missions/registry';
 
 interface MissionBriefPanelProps {
   mission: MissionDefinition;
@@ -35,7 +35,7 @@ export function MissionBriefPanel({
   const previousMission = getPreviousMission(mission.id);
   const nextMission = getNextMission(mission.id);
   const nextUnlocked = nextMission
-    ? isMissionUnlocked(nextMission, completedMissionIds)
+    ? isMissionUnlocked(nextMission, completedMissionIds, PLAYABLE_MISSIONS)
     : false;
 
   return (

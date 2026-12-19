@@ -74,7 +74,11 @@ export function MissionHeader({
           {PLAYABLE_MISSIONS.map((item, idx) => {
             const isCurrent = item.id === mission.id;
             const itemCompleted = completedMissionIds.includes(item.id);
-            const itemUnlocked = isMissionUnlocked(item, completedMissionIds);
+            const itemUnlocked = isMissionUnlocked(
+              item,
+              completedMissionIds,
+              PLAYABLE_MISSIONS
+            );
             const numLabel = item.shortLabel.replace('Mission ', 'M');
 
             return (

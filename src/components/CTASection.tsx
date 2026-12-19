@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Terminal } from 'lucide-react';
+import { getNextUnlockedMission, loadPlayerProgress } from '../missions/progress';
+import { PLAYABLE_MISSIONS } from '../missions/registry';
 
 export function CTASection() {
+  const progress = loadPlayerProgress();
+  const nextMissionRoute =
+    getNextUnlockedMission(PLAYABLE_MISSIONS, progress.completedMissionIds)?.route ??
+    '/play/mission-01';
   return (
     <section
       aria-labelledby="cta-heading"
@@ -30,7 +36,7 @@ export function CTASection() {
 
           <div className="mt-8 flex justify-center">
             <Link
-              to="/play/mission-01"
+              to={nextMissionRoute}
               className="inline-flex items-center gap-2 rounded-lg bg-[#22C55E] px-7 py-3.5 text-sm font-semibold text-[#0B1120] shadow-[0_0_25px_rgba(34,197,94,0.28)] transition-all hover:bg-[#16A34A] hover:shadow-[0_0_32px_rgba(34,197,94,0.42)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151D2E]"
             >
               Begin Your Quest

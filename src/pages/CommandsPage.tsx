@@ -2,8 +2,14 @@ import { ArrowLeft, GitBranch, LayoutDashboard, Play, Terminal } from 'lucide-re
 import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { GitCommandHub } from '../components/commands/GitCommandHub';
+import { getNextUnlockedMission, loadPlayerProgress } from '../missions/progress';
+import { PLAYABLE_MISSIONS } from '../missions/registry';
 
 export function CommandsPage() {
+  const progress = loadPlayerProgress();
+  const nextMissionRoute =
+    getNextUnlockedMission(PLAYABLE_MISSIONS, progress.completedMissionIds)?.route ??
+    '/play/mission-01';
   return (
     <div className="min-h-screen bg-[#0B1120] text-[#F9FAFB]">
       <header className="sticky top-0 z-40 border-b border-[#263244] bg-[#0B1120]/90 backdrop-blur-md">
@@ -41,7 +47,7 @@ export function CommandsPage() {
             </Link>
 
             <Link
-              to="/play/mission-01"
+              to={nextMissionRoute}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#22C55E] px-3.5 py-1.5 text-xs font-semibold text-[#0B1120] hover:bg-[#16A34A]"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />

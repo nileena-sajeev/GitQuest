@@ -20,6 +20,7 @@ import {
   savePlayerProgress,
   type PlayerProgressState,
 } from '../missions/progress';
+import { PLAYABLE_MISSIONS } from '../missions/registry';
 
 export interface MissionTerminalEntry {
   id: number;
@@ -220,7 +221,12 @@ export function useMissionProgress(mission: MissionDefinition) {
   );
 
   const unlocked = useMemo(
-    () => isMissionUnlocked(mission, playerProgress.completedMissionIds),
+    () =>
+      isMissionUnlocked(
+        mission,
+        playerProgress.completedMissionIds,
+        PLAYABLE_MISSIONS
+      ),
     [mission, playerProgress.completedMissionIds]
   );
 

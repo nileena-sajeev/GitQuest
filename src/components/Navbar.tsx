@@ -2,10 +2,16 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GitBranch, LayoutDashboard, Menu, Terminal, X, ArrowRight } from 'lucide-react';
 import { NAV_LINKS } from '../data/curriculum';
+import { getNextUnlockedMission, loadPlayerProgress } from '../missions/progress';
+import { PLAYABLE_MISSIONS } from '../missions/registry';
 import { scrollToSection } from '../utils/scroll';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const progress = loadPlayerProgress();
+  const nextMissionRoute =
+    getNextUnlockedMission(PLAYABLE_MISSIONS, progress.completedMissionIds)?.route ??
+    '/play/mission-01';
 
   const handleNavClick = (targetId: string) => {
     setMobileMenuOpen(false);
@@ -81,7 +87,7 @@ export function Navbar() {
         {/* Right: Primary CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
           <Link
-            to="/play/mission-01"
+            to={nextMissionRoute}
             className="hidden items-center gap-2 rounded-lg bg-[#22C55E] px-4 py-2 text-sm font-semibold text-[#0B1120] shadow-[0_0_20px_rgba(34,197,94,0.2)] transition-all hover:bg-[#16A34A] hover:shadow-[0_0_24px_rgba(34,197,94,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] sm:inline-flex"
           >
             Start Your Quest
@@ -151,7 +157,7 @@ export function Navbar() {
           </ul>
           <div className="mt-4 border-t border-[#263244] pt-4">
             <Link
-              to="/play/mission-01"
+              to={nextMissionRoute}
               onClick={() => setMobileMenuOpen(false)}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#22C55E] px-4 py-2.5 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-[#16A34A]"
             >

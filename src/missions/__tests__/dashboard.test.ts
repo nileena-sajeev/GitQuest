@@ -42,13 +42,14 @@ describe('Dashboard Summary, XP Levels & Achievements', () => {
     const initial = createInitialPlayerProgress();
     const initialSummary = buildDashboardSummary(PLAYABLE_MISSIONS, initial, {});
 
-    // Opening dashboard does not award XP
+    // Opening dashboard does not award XP; only Mission 01 is Available and Missions 02-08 are Locked
     expect(initialSummary.totalXp).toBe(0);
     expect(initialSummary.completedCount).toBe(0);
     expect(initialSummary.remainingCount).toBe(8);
     expect(initialSummary.completionPercent).toBe(0);
     expect(initialSummary.nextMission?.mission.id).toBe('mission-01');
     expect(initialSummary.nextMission?.status).toBe('Available');
+    expect(initialSummary.missions[1].status).toBe('Locked');
     expect(initial.totalXp).toBe(0);
     expect(initial.completedMissionIds).toEqual([]);
 

@@ -245,7 +245,7 @@ export const MISSION_08: MissionDefinition = {
   id: 'mission-08',
   shortLabel: 'Mission 08',
   route: '/play/mission-08',
-  worldLabel: 'World 07 — Advanced Operations',
+  worldLabel: 'World 06 — Advanced Operations',
   title: 'Advanced Operations',
   difficulty: 'Advanced',
   xpReward: 250,

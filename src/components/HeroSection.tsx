@@ -1,17 +1,17 @@
-import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Compass, Terminal } from 'lucide-react';
-import { buildDashboardSummary, loadPlayerProgress } from '../missions/progress';
+import { getNextUnlockedMission, loadPlayerProgress } from '../missions/progress';
 import { PLAYABLE_MISSIONS } from '../missions/registry';
 import { scrollToSection } from '../utils/scroll';
 import { TerminalWindow } from './TerminalWindow';
 
 export function HeroSection() {
-  const startRoute = useMemo(() => {
-    const progress = loadPlayerProgress();
-    const summary = buildDashboardSummary(PLAYABLE_MISSIONS, progress);
-    return summary.nextMission?.mission.route ?? '/play/mission-01';
-  }, []);
+  const progress = loadPlayerProgress();
+  const nextMission = getNextUnlockedMission(
+    PLAYABLE_MISSIONS,
+    progress.completedMissionIds
+  );
+  const startRoute = nextMission?.route ?? '/play/mission-01';
 
   return (
     <section

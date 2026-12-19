@@ -120,7 +120,7 @@ export const MISSION_03: MissionDefinition = {
   id: 'mission-03',
   shortLabel: 'Mission 03',
   route: '/play/mission-03',
-  worldLabel: 'World 01 — Branching Paths',
+  worldLabel: 'World 02 — Branching Paths',
   title: 'Branch Out',
   difficulty: 'Beginner',
   xpReward: 100,
