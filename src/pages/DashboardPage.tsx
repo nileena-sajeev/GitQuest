@@ -13,6 +13,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Footer } from '../components/Footer';
 import { ResetConfirmModal } from '../components/game/ResetConfirmModal';
 import { AchievementCard } from '../components/gamification/AchievementCard';
 import { MissionProgressionCard } from '../components/missions/MissionProgressionCard';
@@ -42,7 +43,7 @@ export function DashboardPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-[#F9FAFB]">
+    <div className="flex min-h-screen flex-col bg-[#0B1120] text-[#F9FAFB]">
       {/* Sticky Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-[#263244] bg-[#0B1120]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -87,7 +88,7 @@ export function DashboardPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Dashboard Welcome Header */}
         <section
           aria-labelledby="dashboard-welcome-heading"
@@ -386,6 +387,8 @@ export function DashboardPage() {
         onCancel={() => setShowResetAllConfirm(false)}
         onConfirm={handleConfirmResetAll}
       />
+
+      <Footer compact />
     </div>
   );
 }

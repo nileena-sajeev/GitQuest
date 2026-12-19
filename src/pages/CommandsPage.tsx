@@ -61,7 +61,7 @@ export function CommandsPage() {
         <GitCommandHub mode="full" />
       </main>
 
-      <Footer />
+      <Footer compact />
     </div>
   );
 }

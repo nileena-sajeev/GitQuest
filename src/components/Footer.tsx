@@ -3,11 +3,39 @@ import { Link } from 'react-router-dom';
 import { NAV_LINKS } from '../data/curriculum';
 import { scrollToSection } from '../utils/scroll';
 
-export function Footer() {
-  const currentYear = new Date().getFullYear();
+interface FooterProps {
+  compact?: boolean;
+}
+
+function FooterCredit() {
+  return (
+    <p className="text-center text-xs text-[#94A3B8]">
+      GitQuest © 2026 | Built with <span aria-label="love">💚</span> by{' '}
+      <a
+        href="https://github.com/nileena-sajeev"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded-sm font-medium text-[#F9FAFB] underline decoration-[#22C55E]/50 underline-offset-4 transition-colors hover:text-[#22C55E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]"
+      >
+        Nileena Sajeev
+      </a>
+    </p>
+  );
+}
+
+export function Footer({ compact = false }: FooterProps) {
+  if (compact) {
+    return (
+      <footer className="border-t border-[#263244] bg-[#0B1120] py-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FooterCredit />
+        </div>
+      </footer>
+    );
+  }
 
   return (
-    <footer className="bg-[#0B1120] py-12">
+    <footer className="border-t border-[#263244]/80 bg-[#0B1120] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 border-b border-[#263244] pb-10 lg:flex-row lg:items-center lg:justify-between">
           {/* Brand & Tagline */}
@@ -96,12 +124,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
-        <div className="mt-8 flex flex-col gap-2 text-xs text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} GitQuest. All rights reserved.</p>
-          <p className="font-mono text-[11px] text-[#94A3B8]/80">
-            Simulated Git &amp; GitHub training environment
-          </p>
+        {/* Centered Footer Credit */}
+        <div className="mt-8 pt-2">
+          <FooterCredit />
         </div>
       </div>
     </footer>
